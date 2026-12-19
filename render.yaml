@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: personal-ai-chatbot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: CHATBOT_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CHATBOT_ACCESS_PASSWORD
+        sync: false
+      - key: CHATBOT_SYSTEM_PROMPT
+        value: You are a helpful, concise, and friendly AI assistant.
